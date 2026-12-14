@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETS 업무포털</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root{
+  --ink:#0d1f1b;--ink2:#31423d;--sub:#64736e;--faint:#98a5a1;
+  --paper:#edf1f0;--card:#fff;--line:#dfe6e3;--line2:#c9d3cf;
+  --deep:#04342d;--deep2:#064a40;--teal:#009381;--mint:#3fd9bf;--mint2:#eef8f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+button{font-family:inherit;cursor:pointer;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* 상단 밴드 */
+.band{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.band::before{content:'';position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 88px),
+  radial-gradient(760px 340px at 92% -20%,rgba(0,147,129,.62),transparent 65%);pointer-events:none}
+.band-in{position:relative;max-width:1040px;margin:0 auto;padding:30px 24px 96px}
+.band img{height:26px;filter:brightness(0) invert(1);display:block}
+.band h1{font-size:clamp(34px,6vw,54px);font-weight:900;letter-spacing:-2px;line-height:1.1;margin-top:44px}
+.band p{font-size:15.5px;color:rgba(255,255,255,.72);margin-top:12px}
+.today{position:absolute;right:24px;top:32px;font-size:13px;font-weight:700;color:rgba(255,255,255,.6)}
+
+/* 카드 */
+.grid{max-width:1040px;width:100%;margin:-64px auto 0;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;box-shadow:0 2px 4px rgba(13,31,27,.05),0 14px 34px rgba(13,31,27,.09);display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;transition:transform .16s,box-shadow .16s,border-color .16s;min-height:214px}
+.app:hover{transform:translateY(-4px);box-shadow:0 4px 8px rgba(13,31,27,.06),0 24px 48px rgba(13,31,27,.15);border-color:var(--line2)}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--deep);color:var(--mint);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.app h2{font-size:22px;font-weight:900;letter-spacing:-.7px;line-height:1.25}
+.app .ds{font-size:14.5px;color:var(--ink2);margin-top:6px;line-height:1.65}
+.app .ft{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.who{font-size:12px;color:var(--faint);font-weight:600}
+.go{font-size:13.5px;font-weight:800;color:var(--deep);background:var(--mint2);border-radius:20px;padding:7px 15px;white-space:nowrap;transition:background .16s,color .16s}
+.app:hover .go{background:var(--deep);color:#fff}
+
+.foot{margin-top:auto;text-align:center;font-size:12px;color:var(--faint);padding:44px 20px 28px;line-height:1.8}
+
+/* 내방객 안내 창 */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(4,30,26,.62);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.mbox{background:#fff;border-radius:20px;width:100%;max-width:440px;padding:30px 28px 24px;box-shadow:0 30px 80px rgba(0,30,25,.45);animation:mIn .22s cubic-bezier(.3,1.2,.5,1);text-align:center}
+@keyframes mIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.okic{width:58px;height:58px;border-radius:50%;background:var(--mint2);color:var(--teal);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.mbox h3{font-size:21px;font-weight:900;letter-spacing:-.6px;line-height:1.35}
+.mbox p{font-size:14.5px;color:var(--ink2);margin-top:10px;line-height:1.75}
+.linkbox{margin-top:18px;background:var(--paper);border:1px solid var(--line2);border-radius:11px;padding:12px 14px;font-size:13.5px;font-weight:700;color:var(--deep);word-break:break-all;user-select:all}
+.mbtns{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+.btn{border-radius:12px;padding:13px 16px;font-size:14.5px;font-weight:800;border:1.5px solid var(--line2);background:#fff;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn.pri:hover{background:var(--deep2)}
+
+@media(max-width:720px){
+  .grid{grid-template-columns:1fr;gap:12px;padding:0 16px;margin-top:-56px}
+  .band-in{padding:24px 18px 84px}
+  .band h1{margin-top:34px}
+  .today{right:18px;top:27px;font-size:12px}
+  .app{min-height:0;padding:22px 20px 18px}
+  .ic{width:46px;height:46px;margin-bottom:14px}
+  .app h2{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="band-in">
+  <img src="https://raw.githubusercontent.com/SugilYang/ets-news/main/assets/logo.png" alt="ETS">
+  <span class="today" id="today"></span>
+  <h1>업무포털</h1>
+  <p>자주 쓰는 사내 업무 앱을 한곳에 모았습니다.</p>
+</div></header>
+
+<main class="grid">
+  <a class="app" href="https://sugilyang.github.io/ets-cs/">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 16h6"/></svg></span>
+    <h2>CS 트래커</h2>
+    <div class="ds">고객사 CS 건이 어디까지 진행됐는지, 지금 누구 차례인지 확인하고 내 업무를 체크합니다.</div>
+    <div class="ft"><span class="who">영업 · 설계 · 생산기술 · 전장제어 · S/F</span><span class="go">열기</span></div>
+  </a>
+
+  <a class="app" href="https://sugilyang.github.io/ets-labor/">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+    <h2>공수 입력</h2>
+    <div class="ds">작업한 프로젝트와 시간을 입력합니다. 매일 오전 9시 30분 전까지 입력해 주세요.</div>
+    <div class="ft"><span class="who">직접부서 전 인원</span><span class="go">열기</span></div>
+  </a>
+
+  <button class="app" onclick="copyVisitor()">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></span>
+    <h2>내방객 신청</h2>
+    <div class="ds">누르면 신청 링크가 복사됩니다. 방문객에게 전달하면 방문객이 직접 신청서를 작성합니다.</div>
+    <div class="ft"><span class="who">방문객을 맞는 전 직원</span><span class="go">링크 복사</span></div>
+  </button>
+
+  <a class="app" href="https://sugilyang.github.io/ets-shuttle/">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="2.5"/><path d="M3 11h18M8 5v6M16 5v6"/><circle cx="7.5" cy="18.5" r="1.6"/><circle cx="16.5" cy="18.5" r="1.6"/></svg></span>
+    <h2>2공장 셔틀 신청</h2>
+    <div class="ds">포장 작업으로 주차가 통제되는 날 운행하는 2공장 셔틀을 신청합니다. 전날 17시에 마감됩니다.</div>
+    <div class="ft"><span class="who">전 직원</span><span class="go">열기</span></div>
+  </a>
+</main>
+
+<footer class="foot">ⓒ ETS Inc. 사내 전용<br>문의 양수길 책임 010-3469-2346</footer>
+
+<div class="modal" id="md" role="dialog" aria-modal="true" aria-labelledby="mdT">
+  <div class="mbox">
+    <div class="okic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <h3 id="mdT">신청 링크를 복사했습니다</h3>
+    <p id="mdP">방문객에게 카카오톡이나 문자로 붙여넣어 전달해 주세요. 방문객이 인솔자 이름과 휴대폰 뒷자리를 입력한 뒤 직접 신청서를 작성합니다.</p>
+    <div class="linkbox" id="mdLink">https://sugilyang.github.io/visitor/</div>
+    <div class="mbtns">
+      <button class="btn pri" id="mdOk" onclick="closeMd()">확인</button>
+      <button class="btn" onclick="location.href=VISITOR_URL">신청 화면 직접 열기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const VISITOR_URL='https://sugilyang.github.io/visitor/';
+(function(){
+  const d=new Date(Date.now()+9*3600*1000);
+  const w=['일','월','화','수','목','금','토'][d.getUTCDay()];
+  document.getElementById('today').textContent=(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+w+'요일';
+})();
+async function copyVisitor(){
+  let ok=false;
+  try{await navigator.clipboard.writeText(VISITOR_URL);ok=true;}catch(e){
+    try{
+      const t=document.createElement('textarea');t.value=VISITOR_URL;t.style.position='fixed';t.style.opacity='0';
+      document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove();
+    }catch(e2){}
+  }
+  document.getElementById('mdT').textContent=ok?'신청 링크를 복사했습니다':'아래 링크를 길게 눌러 복사해 주세요';
+  document.getElementById('md').classList.add('show');
+  document.getElementById('mdOk').focus();
+}
+function closeMd(){document.getElementById('md').classList.remove('show');}
+document.getElementById('md').addEventListener('mousedown',e=>{if(e.target.id==='md')closeMd();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMd();});
+</script>
+</body>
+</html>
